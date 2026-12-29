@@ -91,3 +91,7 @@ The [model](test/model.test.mjs) and [notebook](test/notebook.test.mjs) tests co
 The [demo tests](test/demo.spec.mjs) mount the production files at `/pairmargin/`. They exercise both readers, offline reloads, cross-tab changes, reset, storage restrictions, isolated browser profiles and a second site on the same origin.
 
 The [server browser tests](test/reading.spec.mjs) disconnect one Chromium context, reload offline, reconnect and verify the result in a fresh context. A recovery test restores a long edit history to an empty local server. Both suites exercise small screens and run automated accessibility checks. To use an existing Chromium binary, set `PAIRMARGIN_CHROMIUM` to its full path.
+
+## Publish the demo
+
+Run the **Publish PairMargin demo** workflow on a tested `main` commit. The build publishes only the static files in `dist/` and the link preview image. A push runs the checks without replacing the live site.
