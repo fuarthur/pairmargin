@@ -8,6 +8,7 @@ const files = new Map([
   ["/", ["../web/index.html", "text/html"]],
   ["/styles.css", ["../web/styles.css", "text/css"]],
   ["/app.js", ["app.js", "text/javascript"]],
+  ["/reader.js", ["reader.js", "text/javascript"]],
   ["/store.js", ["store.js", "text/javascript"]],
   ["/model.js", ["model.js", "text/javascript"]],
   ["/sw.js", ["../web/sw.js", "text/javascript"]],

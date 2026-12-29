@@ -1,5 +1,5 @@
-const name = "pairmargin-shell-v1"
-const files = ["/", "/styles.css", "/app.js", "/model.js", "/store.js", "/mark.svg"]
+const name = "pairmargin-shell-v2"
+const files = ["/", "/styles.css", "/app.js", "/reader.js", "/model.js", "/store.js", "/mark.svg"]
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(name).then(cache => cache.addAll(files)))

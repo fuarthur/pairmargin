@@ -84,6 +84,9 @@ test("independent offline edits survive reload, conflict, explicit merge and a f
 
     await button(margin(mira, 1), "Resolve").click()
     await checkA11y(mira)
+    await button(mira, "Combine both").click()
+    await expect(mira.getByLabel("Final note")).toHaveValue(/I can bring a lamp[.]/)
+    await expect(mira.getByLabel("Final note")).toHaveValue(/at arm’s length[.]/)
     await mira.getByLabel("Final note").fill("Sol brings the lamp. Mira holds the ball.")
     await button(mira, "Save resolution").click()
     await expect(margin(sol, 1)).toContainText("Sol brings the lamp.")
