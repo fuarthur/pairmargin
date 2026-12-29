@@ -1,7 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
-import { currentNotes, HistoryError, moonNotes } from "../dist/model.js"
-import { loadNotebook, transition, StaleNotebook } from "../dist/notebook.js"
+import { currentNotes, HistoryError, moonNotes } from "../build/model.js"
+import { loadNotebook, transition, StaleNotebook } from "../build/notebook.js"
 
 const first = moonNotes[0]
 const start = () => loadNotebook(undefined)

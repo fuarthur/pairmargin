@@ -5,14 +5,14 @@ import { DatabaseSync } from "node:sqlite"
 import { combine, HistoryError, isRoom, parseRevisions, type Revision } from "./model.js"
 
 const files = new Map([
-  ["/", ["../web/index.html", "text/html"]],
-  ["/styles.css", ["../web/styles.css", "text/css"]],
+  ["/", ["index.html", "text/html"]],
+  ["/styles.css", ["styles.css", "text/css"]],
   ["/app.js", ["app.js", "text/javascript"]],
   ["/reader.js", ["reader.js", "text/javascript"]],
   ["/store.js", ["store.js", "text/javascript"]],
   ["/model.js", ["model.js", "text/javascript"]],
-  ["/sw.js", ["../web/sw.js", "text/javascript"]],
-  ["/mark.svg", ["../web/mark.svg", "image/svg+xml"]]
+  ["/sw.js", ["sw.js", "text/javascript"]],
+  ["/mark.svg", ["mark.svg", "image/svg+xml"]]
 ] satisfies [string, [string, string]][])
 
 function openRooms(filename: string) {

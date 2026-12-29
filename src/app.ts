@@ -31,8 +31,8 @@ element<HTMLFormElement>("#change-room").onsubmit = event => {
   location.search = new URLSearchParams({ room: roomName.value, reader }).toString()
 }
 
-const { render } = attachNotebook(async edit => {
-  await apply(parseRevisions([{ ...edit, author: reader }]))
+const { render } = attachNotebook(() => reader, async edit => {
+  await apply(parseRevisions([edit]))
   display("Saved locally")
   requestSync()
 })

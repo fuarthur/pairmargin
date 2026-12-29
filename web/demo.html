@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfbf8">
+  <meta name="description" content="Write in the margins of a Moon lesson. Pause sync, edit a note as two readers and bring both versions back together in your browser.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <title>PairMargin · Offline reading demo</title>
+  <link rel="icon" href="./mark.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="./mark.svg" alt="" width="32" height="32">PairMargin</div>
+    <span class="locality">Notes stay in this browser</span>
+    <button id="reset" disabled>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 3v6h6M2 9a8 8 0 1 1 3 7"/>
+      </svg>Reset demo
+    </button>
+    <a class="source-link" href="https://github.com/fuarthur/pairmargin" target="_blank" rel="noopener noreferrer">GitHub
+      <svg aria-hidden="true" width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+        <path d="M4 14 14 4M5 4h9v9"/>
+      </svg>
+    </a>
+  </header>
+  <main>
+    <noscript>Enable JavaScript to try this notebook in your browser.</noscript>
+    <p id="temporary" role="status" hidden>Browser storage is unavailable. Try both readers in this tab. Reloading clears these edits.</p>
+    <p id="notice" role="status" hidden></p>
+{{cover}}
+    <div class="example" id="lesson">
+      <svg aria-hidden="true" class="branches" viewBox="0 0 84 48" fill="none" stroke-width="2.6">
+        <path stroke="#443a9b" d="M7 24C21 24 20 9 42 9"/>
+        <path stroke="#086553" d="M7 24C21 24 20 39 42 39"/>
+        <g class="joining" stroke="#4a5286">
+          <path d="M42 9C63 9 62 24 77 24M42 39C63 39 62 24 77 24"/>
+        </g>
+        <circle fill="#27305d" cx="7" cy="24" r="5"/>
+        <circle fill="#443a9b" stroke="#edecfb" cx="42" cy="9" r="8"/>
+        <circle fill="#086553" stroke="#edecfb" cx="42" cy="39" r="8"/>
+        <circle class="outcome" stroke="#4a5286" fill="#edecfb" cx="77" cy="24" r="5"/>
+      </svg>
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="prompt">One note, two readers</h2>
+        <p id="hint">Replay two offline edits in this browser, then merge Mira’s and Sol’s ideas.</p>
+      </div>
+      <button class="primary" id="next" disabled>Try a conflict</button>
+    </div>
+    <div class="meta">
+      <div class="readers" role="group" aria-label="Choose a reader">
+        <span>Reading as</span>
+        <button data-author="Mira" aria-pressed="false" disabled>Mira</button>
+        <button data-author="Sol" aria-pressed="false" disabled>Sol</button>
+      </div>
+      <button id="switch-sync" disabled>Pause sync</button>
+      <a href="#passage" id="count"></a>
+    </div>
+{{passage}}
+    <footer>
+      <p>Both readers use this browser. Use fictional notes. Your edits stay on this device.</p>
+      <button id="guide">How it works</button>
+    </footer>
+  </main>
+  <dialog id="help" aria-labelledby="help-title">
+    <form method="dialog"><button aria-label="Close" class="close">×</button></form>
+    <h2 id="help-title">Try your own conflict</h2>
+    <ol>
+      <li>Pause sync. Both readers now have separate copies.</li>
+      <li>Edit a note beside a paragraph as Mira. Select Sol and edit the same note.</li>
+      <li>Resume sync. Resolve the two versions and open History to see both originals.</li>
+    </ol>
+    <a class="primary" id="other-tab" target="_blank" rel="noopener"></a>
+    <p id="scope-help">Each reader has a copy in this browser profile. Opening the link on another device starts a separate notebook.</p>
+    <p class="fine">A service worker saves the lesson for offline use. The optional Node.js server in the GitHub project can connect two browser profiles on one computer.</p>
+  </dialog>
+  <dialog id="confirm" aria-labelledby="reset-title" aria-describedby="warning">
+    <h2 id="reset-title">Reset both copies?</h2>
+    <p id="warning">This erases the demo notes and history for Mira and Sol in this browser, including other tabs. It restores the two original sample notes.</p>
+    <div class="actions">
+      <button id="keep" autofocus>Keep notes</button>
+      <button id="restore" class="primary">Reset both copies</button>
+    </div>
+  </dialog>
+{{editor}}
+</body>
+</html>

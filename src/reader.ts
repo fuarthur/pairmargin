@@ -1,4 +1,4 @@
-import { currentNotes, isParagraph, maxLength, type Paragraph, type Revision } from "./model.js"
+import { currentNotes, isParagraph, maxLength, type Paragraph, type Reader, type Revision } from "./model.js"
 
 export function element<T extends HTMLElement = HTMLElement>(selector: string) {
   const item = document.querySelector<T>(selector)
@@ -21,21 +21,20 @@ export function setupOffline() {
   }
 }
 
-type NoteEdit = Omit<Revision, "author">
-
-export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
+export function attachNotebook(reader: () => Reader, onSave: (edit: Revision) => Promise<void>) {
   const editor = element<HTMLDialogElement>("#editor")
   const draft = element<HTMLTextAreaElement>("#draft")
   const save = element<HTMLButtonElement>("#save")
   const errorText = element("#edit-error")
   const changed = element("#changed")
-  let editing: { paragraph: Paragraph, heads: Revision[] } | undefined
+  let editing: { paragraph: Paragraph, heads: Revision[], author: Reader } | undefined
   let invalidated = false
 
   function expireDraft() {
     if (!editor.open) return
     invalidated = true
     changed.hidden = true
+    for (const button of editor.querySelectorAll<HTMLButtonElement>("#versions button")) button.disabled = true
     errorText.textContent = "This notebook was reset in another tab. Copy your draft before closing it."
     errorText.hidden = false
     updateDraft()
@@ -76,7 +75,10 @@ export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
       const archive = make("details")
       archive.append(make("summary", `History (${earlier.length})`))
       for (const version of earlier.reverse()) {
-        archive.append(attribution(version), make("p", version.text))
+        const by = attribution(version)
+        const kind = !version.parents.length ? "Original" : version.parents.length > 1 ? "Merged" : "Edit"
+        by.append(make("span", kind, "kind"))
+        archive.append(by, make("p", version.text))
       }
       actions.append(archive)
     }
@@ -123,6 +125,7 @@ export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
     document.querySelector("#unresolved")?.removeAttribute("id")
     const firstSplit = document.querySelector("article.split")
     if (firstSplit) firstSplit.id = "unresolved"
+    return notes
   }
 
   function updateDraft() {
@@ -137,12 +140,13 @@ export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
   function editNote(paragraph: Paragraph, heads: Revision[]) {
     const split = heads.length > 1
     const parent = heads[0]
-    editing = { paragraph, heads }
+    const author = reader()
+    editing = { paragraph, heads, author }
     invalidated = false
     changed.hidden = true
     element("#edit-title").textContent = split ? "Resolve versions" : parent ? "Edit note" : "Add note"
     const section = sections.item(paragraph - 1)
-    element(".source").textContent = `Paragraph ${paragraph} · ${section.querySelector("h2")?.textContent}`
+    element(".source").textContent = `${author} · Paragraph ${paragraph} · ${section.querySelector("h2")?.textContent}`
     const choices = element("#versions")
     choices.replaceChildren()
     if (split) {
@@ -161,8 +165,10 @@ export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
       } else {
         choices.append(make("p", "These versions together exceed 800 characters. Write a shorter note below."))
       }
-      for (const version of heads) {
-        const keep = make("button", `Use ${version.author}’s text`)
+      const authors = new Set(heads.map(v => v.author))
+      for (const [index, version] of heads.entries()) {
+        const label = authors.size === heads.length ? `Use ${version.author}’s text` : `Use version ${index + 1}`
+        const keep = make("button", label)
         keep.type = "button"
         keep.onclick = () => {
           if (invalidated || draft.readOnly) return
@@ -193,7 +199,7 @@ export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
   element<HTMLFormElement>("#edit-form").onsubmit = async event => {
     event.preventDefault()
     if (!editing || invalidated || draft.readOnly || !draft.value.trim()) return
-    const { paragraph, heads } = editing
+    const { paragraph, heads, author } = editing
     const id = crypto.randomUUID()
     const note = heads[0]?.note ?? id
     const cancel = element<HTMLButtonElement>("#cancel")
@@ -202,7 +208,7 @@ export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
     draft.readOnly = true
     try {
       await onSave({
-        id, note, paragraph, text: draft.value.trim(),
+        id, note, paragraph, author, text: draft.value.trim(),
         parents: heads.map(version => version.id)
       })
       editor.close()
@@ -218,5 +224,5 @@ export function attachNotebook(onSave: (edit: NoteEdit) => Promise<void>) {
     }
   }
 
-  return { render, expireDraft }
+  return { render, editNote, expireDraft }
 }

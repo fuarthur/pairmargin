@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { combine, currentNotes, HistoryError, parseRevisions } from "../dist/model.js"
+import { combine, currentNotes, HistoryError, parseRevisions } from "../build/model.js"
 
 function id(n) {
   return `aadd0022-0101-4444-9999-${String(n).padStart(12, "0")}`

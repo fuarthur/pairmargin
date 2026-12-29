@@ -1,7 +1,7 @@
 import { once } from "node:events"
 import { test as base, expect } from "@playwright/test"
 import AxeBuilder from "@axe-core/playwright"
-import { createApp } from "../dist/server.js"
+import { createApp } from "../build/server.js"
 
 async function listen(port = 0) {
   const server = createApp(":memory:")
