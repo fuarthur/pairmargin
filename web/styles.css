@@ -186,3 +186,15 @@ output { display: block; margin: 3px 0 12px; text-align: right; }
   header .primary { margin-left: 0; }
   .meta { flex-wrap: wrap; gap: 6px; }
 }
+#edit-title:focus { outline: none; }
+#versions > button {
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #eeedfb;
+}
+#versions .by { margin-bottom: 2px; }
+article.split .note-actions button { color: #703908; text-decoration: underline; text-underline-offset: 3px; }
+.by .kind { font-size: .82rem; font-weight: 500; margin-left: 8px; color: var(--quiet); }
+@media (max-width: 660px) {
+  .moon text { font-size: 17px; }
+}

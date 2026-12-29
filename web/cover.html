@@ -1,0 +1,49 @@
+    <div class="cover">
+      <h1>Why the Moon<br>changes shape</h1>
+      <svg class="moon" role="img" aria-label="The waxing Moon, from a crescent to a full disk as seen in the northern hemisphere." viewBox="0 0 500 200">
+        <defs>
+          <radialGradient id="night" cx="88%" cy="30%" r="90%">
+            <stop stop-color="#40467b"/><stop offset="1" stop-color="#262d5d"/>
+          </radialGradient>
+          <linearGradient id="light" x2="0.45" y2="1">
+            <stop stop-color="#fffde9"/><stop offset="1" stop-color="#f6ddab"/>
+          </linearGradient>
+          <g id="disc">
+            <circle r="45" fill="url(#night)" stroke="#6974af"/>
+            <path d="M-27 14q20 13 44-6t27 0a45 45 0 01-75 25z" fill="#262c58" opacity=".25"/>
+          </g>
+          <g id="dust" fill="#eef1ff">
+            <circle r="1.4" cx="26" cy="132"/><circle r="1.2" cx="70" cy="31"/>
+            <circle r="1.7" cx="144" cy="41"/><circle r=".9" cx="163" cy="79"/>
+            <circle r="1.4" cx="204" cy="156"/><circle r=".9" cx="126" cy="159"/>
+            <path d="M8 42l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/>
+          </g>
+          <g id="craters" fill="#b5976a" opacity=".22">
+            <circle cx="17" cy="-9" r="11"/><circle cx="25" cy="8" r="5"/>
+            <circle cx="7" cy="26" r="7"/><circle cx="11" cy="-24" r="3"/>
+          </g>
+        </defs>
+        <use href="#dust"/><use href="#dust" x="121" y="-23" opacity=".6"/>
+        <use href="#dust" x="247" y="10"/><use href="#dust" x="321" y="-12" opacity=".7"/>
+        <path d="M7 125Q240 2 494 66" stroke="#8188b9" fill="none" stroke-dasharray="3 5"/>
+        <g transform="translate(85 106)">
+          <use href="#disc"/>
+          <path d="M0-45A45 45 0 0 1 0 45A29 45 0 0 0 0-45" fill="url(#light)"/>
+        </g>
+        <g transform="translate(238 83)">
+          <use href="#disc"/>
+          <path d="M0-45A45 45 0 0 1 0 45Z" fill="url(#light)"/>
+          <use href="#craters"/>
+        </g>
+        <g transform="translate(396 72)">
+          <circle r="52" fill="#fff4c9" opacity=".07"/>
+          <circle r="45" fill="url(#light)"/>
+          <use href="#craters"/><use href="#craters" transform="rotate(193) scale(.85)"/>
+        </g>
+        <g fill="#edf0ff" font-size="14" text-anchor="middle">
+          <text x="85" y="176">Waxing crescent</text>
+          <text x="238" y="154">First quarter</text>
+          <text x="396" y="144">Full Moon</text>
+        </g>
+      </svg>
+    </div>

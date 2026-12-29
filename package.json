@@ -7,8 +7,9 @@
     "node": ">=24.13.0"
   },
   "scripts": {
-    "build": "tsc",
-    "start": "npm run build && node dist/server.js",
+    "build": "tsc && node scripts/build.mjs",
+    "build:demo": "npm run build",
+    "start": "npm run build && node build/server.js",
     "test": "npm run build && node --test test/*.test.mjs",
     "test:browser": "npm run build && playwright test"
   },

@@ -99,3 +99,12 @@ export function currentNotes(history: readonly Revision[]): Map<string, Revision
   }
   return notes
 }
+
+const samples = [
+  { id: "c2aa69fd-c32e-4339-bb57-e252a73fcfc1", paragraph: 1, author: "Sol",
+    text: "Could we model this with a lamp and a tennis ball? The lamp would be the Sun." },
+  { id: "cfea0620-450d-404d-a4af-adbd506ada17", paragraph: 3, author: "Mira",
+    text: "A quarter of a cycle is about a week. We could check the Moon again next Tuesday." }
+]
+
+export const moonNotes = parseRevisions(samples.map(v => ({ ...v, note: v.id, parents: [] })))

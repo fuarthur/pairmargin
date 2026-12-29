@@ -4,7 +4,7 @@ import { mkdtemp, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { once } from "node:events"
-import { createApp } from "../dist/server.js"
+import { createApp } from "../build/server.js"
 
 async function start(t, path = ":memory:") {
   const app = createApp(path)

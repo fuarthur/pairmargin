@@ -1,0 +1,16 @@
+  <dialog id="editor" aria-labelledby="edit-title">
+    <form id="edit-form">
+      <h2 id="edit-title" tabindex="-1"></h2>
+      <p class="source"></p>
+      <p id="changed" role="status" hidden>Another version arrived. Saving will keep both versions for review.</p>
+      <div id="versions"></div>
+      <label for="draft" id="draft-label">Your note</label>
+      <textarea id="draft" rows="4" required autofocus></textarea>
+      <output id="remaining" for="draft"></output>
+      <p role="alert" id="edit-error" hidden></p>
+      <div class="actions">
+        <button id="cancel" type="button">Cancel</button>
+        <button class="primary" id="save">Save note</button>
+      </div>
+    </form>
+  </dialog>
